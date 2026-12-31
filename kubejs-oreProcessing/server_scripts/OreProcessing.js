@@ -32,11 +32,28 @@ main.oreDataSetup = (function() {
 		if (oreName == 'iron') {
 			byproduct = `${modIdList.vanilla}:redstone`;
 		} else if (oreName == 'copper') {
-			byproduct = `${modIdList.vanilla}:clay`;
+			byproduct = `${modIdList.vanilla}:clay_ball`;
 		} else if (oreName == 'gold') {
 			byproduct = `${modIdList.vanilla}:quartz`;
 		} else if (oreName == 'zinc') {
 			byproduct = `${modIdList.vanilla}:gunpowder`;
+			
+		} else if (oreName == 'aluminum') {
+			byproduct = `${modIdList.vanilla}:clay_ball`;
+		} else if (oreName == 'lead') {
+			byproduct = `${modIdList.vanilla}:gunpowder`;
+		} else if (oreName == 'nickel') {
+			byproduct = `${modIdList.vanilla}:redstone`;
+		} else if (oreName == 'osmium') {
+			byproduct = `${modIdList.vanilla}:quartz`;
+		} else if (oreName == 'platinum') {
+			byproduct = `${modIdList.vanilla}:quartz`;
+		} else if (oreName == 'silver') {
+			byproduct = `${modIdList.vanilla}:lapis_lazuli`;
+		} else if (oreName == 'tin') {
+			byproduct = `${modIdList.vanilla}:redstone`;
+		} else if (oreName == 'uranium') {
+			byproduct = `${modIdList.vanilla}:lapis_lazuli`;
 		}
 		
 		return byproduct;
@@ -94,7 +111,7 @@ main.oreDataSetup = (function() {
 			return {min: 2, max: 3};
 		}
 		
-		return {min: amount, max: 1};
+		return {min: min, max: max};
 	}
 	
 	obj.Vanilla = function() {
@@ -113,11 +130,11 @@ main.oreDataSetup = (function() {
 			oreData.crushingData = [
 				{
 					id: `${modId}:raw_${oreName}`,
-					amount: oreData.amounts.min 
+					count: oreData.amounts.min 
 				},
 				{
 					id: `${modId}:raw_${oreName}`,
-					amount: (oreData.amounts.max - oreData.amounts.min),
+					count: (oreData.amounts.max - oreData.amounts.min),
 					chance: extraOreChance
 				}
 			]
@@ -127,11 +144,11 @@ main.oreDataSetup = (function() {
 			oreData.millingData = [
 				{
 					id: `${modIdList.create}:crushed_raw_${oreName}`,
-					amount: 2
+					count: 2
 				},
 				{
 					id: `${modIdList.create}:crushed_raw_${oreName}`,
-					amount: 1,
+					count: 1,
 					chance: extraOreChance
 				}
 			]
@@ -147,20 +164,20 @@ main.oreDataSetup = (function() {
 			// Not implemented yet
 			
 			// Add to oreRawList
-			main.oreLists.Blocks.push(oreData);
+			main.oreLists.Ores.push(oreData);
 		});
 		
 		// Handle Raw Ores
 		oreNames.forEach(oreName => {
 			oreData 	= {}
-			oreData.id 	= `${modId}:raw_${oreName}_ore`;
+			oreData.id 	= `${modId}:raw_${oreName}`;
 			oreData.tag = `c:raw_materials/${oreName}`;
 			
 			// Crushing data
 			oreData.crushingData = [
 				{
 					id: `${modIdList.create}:crushed_raw_${oreName}`,
-					amount: 2
+					count: 2
 				}
 			]
 			oreData.crushingData.push(nuggetData);
@@ -169,7 +186,7 @@ main.oreDataSetup = (function() {
 			oreData.millingData = [
 				{
 					id: `${modIdList.create}:crushed_raw_${oreName}`,
-					amount: 2
+					count: 2
 				}
 			]
 			oreData.millingData.push(nuggetData);
@@ -181,20 +198,20 @@ main.oreDataSetup = (function() {
 			oreData.blastingData = { id: `${modId}:${oreName}_ingot` }
 			
 			// Add to oreRawList
-			main.oreLists.RawOres.push(oreData);
+			main.oreLists.Ores.push(oreData);
 		});
 			
 		// Handle Raw Ore Blocks
 		oreNames.forEach(oreName => {
 			oreData 	= {}
 			oreData.id 	= `${modId}:raw_${oreName}_block`;
-			oreData.tag = `c:raw_blocks/${oreName}`;
+			oreData.tag = `c:storage_blocks/raw_${oreName}`;
 			
 			// Crushing data
 			oreData.crushingData = [
 				{
 					id: `${modIdList.create}:crushed_raw_${oreName}`,
-					amount: 18
+					count: 18
 				}
 			]
 			oreData.crushingData.push(nuggetData);
@@ -203,7 +220,7 @@ main.oreDataSetup = (function() {
 			oreData.millingData = [
 				{
 					id: `${modIdList.create}:crushed_raw_${oreName}`,
-					amount: 18
+					count: 18
 				}
 			]
 			oreData.millingData.push(nuggetData);
@@ -215,7 +232,7 @@ main.oreDataSetup = (function() {
 			oreData.blastingData = { id: `${modId}:${oreName}_block` }
 			
 			// Add to oreRawList
-			main.oreLists.RawOreBlocks.push(oreData);
+			main.oreLists.Ores.push(oreData);
 		});
 		
 		// Handle Crushed Raw Ore
@@ -229,12 +246,12 @@ main.oreDataSetup = (function() {
 			oreData.crushingData = [
 				{
 					id: `${modIdList.allTheOres}:${oreName}_dust`,
-					amount: 2
+					count: 2
 				},
 				{
 					id: `${modIdList.allTheOres}:${oreName}_dust`,
 					chance: extraDustChance,
-					amount: 1
+					count: 1
 				}
 			]
 			oreData.crushingData.push(nuggetData);
@@ -243,34 +260,38 @@ main.oreDataSetup = (function() {
 			oreData.millingData = [
 				{
 					id: `${modIdList.metallurgy}:dirty_${oreName}_dust`,
-					amount: 1
+					count: 1
 				},
 				{
 					id: `${modIdList.metallurgy}:dirty_${oreName}_dust`,
-					amount: 1,
+					count: 1,
 					chance: extraDustChance
 				}
 			]
 			oreData.millingData.push(nuggetData);
 			
 			// Washing data
+			let outputId = `${modIdList.vanilla}:${oreName}_nugget`
+			if (oreName == 'copper') {
+				outputId = `${modIdList.allTheOres}:${oreName}_nugget`
+			}
 			oreData.washingData = [
 				{
-					id: `${modIdList.vanilla}:${oreName}_nugget`,
-					amount: 9
+					id: outputId,
+					count: 9
 				},
 				{
-					id: `${modIdList.vanilla}:${oreName}_nugget`,
-					amount: 3,
+					id: outputId,
+					count: 3,
 					chance: extraNuggetChance
 				}
 			]
 			// Add Byproduct if applicable
-			if (main.oreData.byproduct != '') {
+			if (oreData.byproduct != '') {
 				oreData.washingData.push(
 					{
-						id: `${modIdList.vanilla}:${main.oreData.byproduct}`,
-						amount: 1,
+						id: `${oreData.byproduct}`,
+						count: 1,
 						chance: extraByproductChance
 					}
 				)
@@ -284,7 +305,7 @@ main.oreDataSetup = (function() {
 			oreData.blastingData = { id: `${modId}:${oreName}_ingot` }
 			
 			// Add to oreRawList
-			main.oreLists.RawOreBlocks.push(oreData);
+			main.oreLists.Ores.push(oreData);
 		});
 		
 		// Handle Dirty Ore Dust
@@ -298,23 +319,23 @@ main.oreDataSetup = (function() {
 			oreData.washingData = [
 				{
 					id: `${modIdList.allTheOres}:${oreName}_dust`,
-					amount: 1
+					count: 1
 				}
 			]
 			// Add Byproduct if applicable
-			if (main.oreData.byproduct != '') {
+			if (oreData.byproduct != '') {
 				oreData.washingData.push(
 					{
-						id: `${modIdList.vanilla}:${main.oreData.byproduct}`,
-						amount: 1,
+						id: `${oreData.byproduct}`,
+						count: 1,
 						chance: extraByproductChance
 					}
 				)
 			}
-			oreData.millingData.push(nuggetData);
+			oreData.washingData.push(nuggetData);
 			
 			// Add to oreRawList
-			main.oreLists.RawOreBlocks.push(oreData);
+			main.oreLists.Ores.push(oreData);
 		});
 		
 		// Handle Pure Ore Dust
@@ -326,18 +347,22 @@ main.oreDataSetup = (function() {
 		oreNames.forEach(oreName => {
 			oreData 		= {}
 			oreData.id 		= `${modId}:${oreName}_ore`;
-			oreData.tag 	= `c:dirty_dusts/${oreName}`;
+			oreData.tag 	= `c:ores/${oreName}`;
 			oreData.amounts = main.oreDataSetup.LookupAmounts(oreName);
 			
 			// Crushing data
+			let outputId = `${modId}:${oreName}`
+			if (oreName == 'lapis') {
+				outputId = `${modId}:${oreName}_lazuli`
+			}
 			oreData.crushingData = [
 				{
-					id: `${modId}:raw_${oreName}`,
-					amount: oreData.amounts.min 
+					id: outputId,
+					count: oreData.amounts.min 
 				},
 				{
-					id: `${modId}:raw_${oreName}`,
-					amount: (oreData.amounts.max - oreData.amounts.min),
+					id: outputId,
+					count: (oreData.amounts.max - oreData.amounts.min),
 					chance: extraOreChance
 				}
 			]
@@ -346,12 +371,12 @@ main.oreDataSetup = (function() {
 			// Milling data
 			oreData.millingData = [
 				{
-					id: `${modIdList.create}:crushed_raw_${oreName}`,
-					amount: 2
+					id: outputId,
+					count: 2
 				},
 				{
-					id: `${modIdList.create}:crushed_raw_${oreName}`,
-					amount: 1,
+					id: outputId,
+					count: 1,
 					chance: extraOreChance
 				}
 			]
@@ -361,7 +386,7 @@ main.oreDataSetup = (function() {
 			// Not implemented yet
 			
 			// Add to oreRawList
-			main.oreLists.Blocks.push(oreData);
+			main.oreLists.Ores.push(oreData);
 		});
 	}
 	
@@ -381,11 +406,11 @@ main.oreDataSetup = (function() {
 			oreData.crushingData = [
 				{
 					id: `${modId}:raw_${oreName}`,
-					amount: oreData.amounts.min 
+					count: oreData.amounts.min 
 				},
 				{
 					id: `${modId}:raw_${oreName}`,
-					amount: (oreData.amounts.max - oreData.amounts.min),
+					count: (oreData.amounts.max - oreData.amounts.min),
 					chance: extraOreChance
 				}
 			]
@@ -395,11 +420,11 @@ main.oreDataSetup = (function() {
 			oreData.millingData = [
 				{
 					id: `${modIdList.create}:crushed_raw_${oreName}`,
-					amount: 2
+					count: 2
 				},
 				{
 					id: `${modIdList.create}:crushed_raw_${oreName}`,
-					amount: 1,
+					count: 1,
 					chance: extraOreChance
 				}
 			]
@@ -415,20 +440,20 @@ main.oreDataSetup = (function() {
 			// Not implemented yet
 			
 			// Add to oreRawList
-			main.oreLists.Blocks.push(oreData);
+			main.oreLists.Ores.push(oreData);
 		});
 		
 		// Handle Raw Ores
 		oreNames.forEach(oreName => {
 			oreData 	= {}
-			oreData.id 	= `${modId}:raw_${oreName}_ore`;
+			oreData.id 	= `${modId}:raw_${oreName}`;
 			oreData.tag = `c:raw_materials/${oreName}`;
 			
 			// Crushing data
 			oreData.crushingData = [
 				{
 					id: `${modIdList.create}:crushed_raw_${oreName}`,
-					amount: 2
+					count: 2
 				}
 			]
 			oreData.crushingData.push(nuggetData);
@@ -437,7 +462,7 @@ main.oreDataSetup = (function() {
 			oreData.millingData = [
 				{
 					id: `${modIdList.create}:crushed_raw_${oreName}`,
-					amount: 2
+					count: 2
 				}
 			]
 			oreData.millingData.push(nuggetData);
@@ -449,20 +474,20 @@ main.oreDataSetup = (function() {
 			oreData.blastingData = { id: `${modId}:${oreName}_ingot` }
 			
 			// Add to oreRawList
-			main.oreLists.RawOres.push(oreData);
+			main.oreLists.Ores.push(oreData);
 		});
 			
 		// Handle Raw Ore Blocks
 		oreNames.forEach(oreName => {
 			oreData 	= {}
 			oreData.id 	= `${modId}:raw_${oreName}_block`;
-			oreData.tag = `c:raw_blocks/${oreName}`;
+			oreData.tag = `c:storage_blocks/raw_${oreName}`;
 			
 			// Crushing data
 			oreData.crushingData = [
 				{
 					id: `${modIdList.create}:crushed_raw_${oreName}`,
-					amount: 18
+					count: 18
 				}
 			]
 			oreData.crushingData.push(nuggetData);
@@ -471,7 +496,7 @@ main.oreDataSetup = (function() {
 			oreData.millingData = [
 				{
 					id: `${modIdList.create}:crushed_raw_${oreName}`,
-					amount: 18
+					count: 18
 				}
 			]
 			oreData.millingData.push(nuggetData);
@@ -483,7 +508,7 @@ main.oreDataSetup = (function() {
 			oreData.blastingData = { id: `${modId}:${oreName}_block` }
 			
 			// Add to oreRawList
-			main.oreLists.RawOreBlocks.push(oreData);
+			main.oreLists.Ores.push(oreData);
 		});
 		
 		// Handle Crushed Raw Ore
@@ -497,25 +522,29 @@ main.oreDataSetup = (function() {
 			oreData.crushingData = [
 				{
 					id: `${modIdList.allTheOres}:${oreName}_dust`,
-					amount: 2
+					count: 2
 				},
 				{
 					id: `${modIdList.allTheOres}:${oreName}_dust`,
 					chance: extraDustChance,
-					amount: 1
+					count: 1
 				}
 			]
 			oreData.crushingData.push(nuggetData);
 			
 			// Milling data
+			let outputId = `${modIdList.metalwork}:dirty_${oreName}_dust`
+			if (oreName == 'zinc') {
+				outputId = `${modIdList.metallurgy}:dirty_${oreName}_dust`
+			}
 			oreData.millingData = [
 				{
-					id: `${modIdList.metallurgy}:dirty_${oreName}_dust`,
-					amount: 1
+					id: outputId,
+					count: 1
 				},
 				{
-					id: `${modIdList.metallurgy}:dirty_${oreName}_dust`,
-					amount: 1,
+					id: outputId,
+					count: 1,
 					chance: extraDustChance
 				}
 			]
@@ -524,21 +553,21 @@ main.oreDataSetup = (function() {
 			// Washing data
 			oreData.washingData = [
 				{
-					id: `${modIdList.vanilla}:${oreName}_nugget`,
-					amount: 9
+					id: `${modIdList.allTheOres}:${oreName}_nugget`,
+					count: 9
 				},
 				{
-					id: `${modIdList.vanilla}:${oreName}_nugget`,
-					amount: 3,
+					id: `${modIdList.allTheOres}:${oreName}_nugget`,
+					count: 3,
 					chance: extraNuggetChance
 				}
 			]
 			// Add Byproduct if applicable
-			if (main.oreData.byproduct != '') {
+			if (oreData.byproduct != '') {
 				oreData.washingData.push(
 					{
-						id: `${modIdList.vanilla}:${main.oreData.byproduct}`,
-						amount: 1,
+						id: `${oreData.byproduct}`,
+						count: 1,
 						chance: extraByproductChance
 					}
 				)
@@ -552,37 +581,40 @@ main.oreDataSetup = (function() {
 			oreData.blastingData = { id: `${modId}:${oreName}_ingot` }
 			
 			// Add to oreRawList
-			main.oreLists.RawOreBlocks.push(oreData);
+			main.oreLists.Ores.push(oreData);
 		});
 		
 		// Handle Dirty Ore Dust
 		oreNames.forEach(oreName => {
 			oreData 			= {}
-			oreData.id 			= `${modIdList.metallurgy}:dirty_${oreName}_dust`;
+			oreData.id 			= `${modIdList.metalwork}:dirty_${oreName}_dust`;
 			oreData.tag 		= `c:dirty_dusts/${oreName}`;
 			oreData.byproduct	= main.oreDataSetup.LookupByproduct(oreName);
+			if (oreName == 'zinc') {
+				oreData.id = `${modIdList.metallurgy}:dirty_${oreName}_dust`;
+			}
 			
 			// Washing data
 			oreData.washingData = [
 				{
 					id: `${modIdList.allTheOres}:${oreName}_dust`,
-					amount: 1
+					count: 1
 				}
 			]
 			// Add Byproduct if applicable
-			if (main.oreData.byproduct != '') {
+			if (oreData.byproduct != '') {
 				oreData.washingData.push(
 					{
-						id: `${modIdList.vanilla}:${main.oreData.byproduct}`,
-						amount: 1,
+						id: `${oreData.byproduct}`,
+						count: 1,
 						chance: extraByproductChance
 					}
 				)
 			}
-			oreData.millingData.push(nuggetData);
+			oreData.washingData.push(nuggetData);
 			
 			// Add to oreRawList
-			main.oreLists.RawOreBlocks.push(oreData);
+			main.oreLists.Ores.push(oreData);
 		});
 		
 		// Handle Pure Ore Dust
@@ -594,18 +626,18 @@ main.oreDataSetup = (function() {
 		oreNames.forEach(oreName => {
 			oreData 		= {}
 			oreData.id 		= `${modId}:${oreName}_ore`;
-			oreData.tag 	= `c:dirty_dusts/${oreName}`;
+			oreData.tag 	= `c:ores/${oreName}`;
 			oreData.amounts = main.oreDataSetup.LookupAmounts(oreName);
 			
 			// Crushing data
 			oreData.crushingData = [
 				{
 					id: `${modId}:${oreName}`,
-					amount: oreData.amounts.min 
+					count: oreData.amounts.min 
 				},
 				{
 					id: `${modId}:${oreName}`,
-					amount: (oreData.amounts.max - oreData.amounts.min),
+					count: (oreData.amounts.max - oreData.amounts.min),
 					chance: extraOreChance
 				}
 			]
@@ -614,12 +646,12 @@ main.oreDataSetup = (function() {
 			// Milling data
 			oreData.millingData = [
 				{
-					id: `${modIdList.create}:${oreName}`,
-					amount: 2
+					id: `${modId}:${oreName}`,
+					count: 2
 				},
 				{
-					id: `${modIdList.create}:${oreName}`,
-					amount: 1,
+					id: `${modId}:${oreName}`,
+					count: 1,
 					chance: extraOreChance
 				}
 			]
@@ -629,7 +661,7 @@ main.oreDataSetup = (function() {
 			// Not implemented yet
 			
 			// Add to oreRawList
-			main.oreLists.Blocks.push(oreData);
+			main.oreLists.Ores.push(oreData);
 		});
 		
 		// Handle any outlier changes (such as Iridium)
@@ -637,7 +669,7 @@ main.oreDataSetup = (function() {
 		// Iridium
 		(function() {
 			if (true) {
-				let oreName = 'iridium'
+				let oreName = 'iridium';
 				
 				// Blocks
 				(function() {
@@ -650,54 +682,54 @@ main.oreDataSetup = (function() {
 					oreData.crushingData = [
 						{
 							id: `${modId}:raw_${oreName}`,
-							amount: oreData.amounts.min 
+							count: oreData.amounts.min 
 						},
 						{
 							id: `${modId}:raw_${oreName}`,
-							amount: (oreData.amounts.max - oreData.amounts.min),
+							count: (oreData.amounts.max - oreData.amounts.min),
 							chance: extraOreChance
 						}
-					]
+					];
 					oreData.crushingData.push(nuggetData);
 					
 					// Milling data
 					oreData.millingData = [
 						{
 							id: `${modIdList.metalwork}:crushed_raw_${oreName}`,
-							amount: 2
+							count: 2
 						},
 						{
 							id: `${modIdList.metalwork}:crushed_raw_${oreName}`,
-							amount: 1,
+							count: 1,
 							chance: extraOreChance
 						}
-					]
+					];
 					oreData.millingData.push(nuggetData);
 					
 					// Smelting data
-					oreData.smeltingData = { id: `${modId}:${oreName}_ingot` }
+					oreData.smeltingData = { id: `${modId}:${oreName}_ingot` };
 					
 					// Blasting data
-					oreData.blastingData = { id: `${modId}:${oreName}_ingot` }
+					oreData.blastingData = { id: `${modId}:${oreName}_ingot` };
 					
 					// Breaking data
 					// Not implemented yet
 					
 					// Add to oreRawList
-					main.oreLists.Blocks.push(oreData);
-				})()
+					main.oreLists.Ores.push(oreData);
+				})();
 				
 				// Raw
 				(function() {
 					oreData 	= {}
-					oreData.id 	= `${modId}:raw_${oreName}_ore`;
+					oreData.id 	= `${modId}:raw_${oreName}`;
 					oreData.tag = `c:raw_materials/${oreName}`;
 					
 					// Crushing data
 					oreData.crushingData = [
 						{
 							id: `${modIdList.metalwork}:crushed_raw_${oreName}`,
-							amount: 2
+							count: 2
 						}
 					]
 					oreData.crushingData.push(nuggetData);
@@ -706,7 +738,7 @@ main.oreDataSetup = (function() {
 					oreData.millingData = [
 						{
 							id: `${modIdList.metalwork}:crushed_raw_${oreName}`,
-							amount: 2
+							count: 2
 						}
 					]
 					oreData.millingData.push(nuggetData);
@@ -718,21 +750,113 @@ main.oreDataSetup = (function() {
 					oreData.blastingData = { id: `${modId}:${oreName}_ingot` }
 					
 					// Add to oreRawList
-					main.oreLists.RawOres.push(oreData);
-				})()
+					main.oreLists.Ores.push(oreData);
+				})();
 				
 				// Raw Block
 				(function() {
+					oreData 	= {};
+					oreData.id 	= `${modId}:raw_${oreName}_block`;
+					oreData.tag = `c:storage_blocks/raw_${oreName}`;
 					
-				})()
+					// Crushing data
+					oreData.crushingData = [
+						{
+							id: `${modIdList.metalwork}:crushed_raw_${oreName}`,
+							count: 18
+						}
+					];
+					oreData.crushingData.push(nuggetData);
+					
+					// Milling data
+					oreData.millingData = [
+						{
+							id: `${modIdList.metalwork}:crushed_raw_${oreName}`,
+							count: 18
+						}
+					];
+					oreData.millingData.push(nuggetData);
+					
+					// Smelting data
+					oreData.smeltingData = { id: `${modId}:${oreName}_block` }
+					
+					// Blasting data
+					oreData.blastingData = { id: `${modId}:${oreName}_block` }
+					
+					// Add to oreRawList
+					main.oreLists.Ores.push(oreData);
+				})();
 				
 				// Crushed Raw Ore
 				(function() {
+					oreData = {}
+					oreData.id = `${modIdList.metalwork}:crushed_raw_${oreName}`;
+					oreData.tag = `c:crushed_raw_materials/${oreName}`;
+					oreData.byproduct = main.oreDataSetup.LookupByproduct(oreName);
 					
-				})()
-				
+					// Crushing data
+					oreData.crushingData = [
+						{
+							id: `${modIdList.allTheOres}:${oreName}_dust`,
+							count: 2
+						},
+						{
+							id: `${modIdList.allTheOres}:${oreName}_dust`,
+							chance: extraDustChance,
+							count: 1
+						}
+					];
+					oreData.crushingData.push(nuggetData);
+					
+					// Milling data
+					oreData.millingData = [
+						{
+							id: `${modIdList.allTheOres}:${oreName}_dust`,
+							count: 1
+						},
+						{
+							id: `${modIdList.allTheOres}:${oreName}_dust`,
+							count: 1,
+							chance: extraDustChance
+						}
+					];
+					oreData.millingData.push(nuggetData);
+					
+					// Washing data
+					oreData.washingData = [
+						{
+							id: `${modIdList.allTheOres}:${oreName}_nugget`,
+							count: 9
+						},
+						{
+							id: `${modIdList.allTheOres}:${oreName}_nugget`,
+							count: 3,
+							chance: extraNuggetChance
+						}
+					];
+					// Add Byproduct if applicable
+					if (oreData.byproduct != '') {
+						oreData.washingData.push(
+							{
+								id: `${oreData.byproduct}`,
+								count: 1,
+								chance: extraByproductChance
+							}
+						)
+					};
+					oreData.washingData.push(nuggetData);
+					
+					// Smelting data
+					oreData.smeltingData = { id: `${modId}:${oreName}_ingot` }
+					
+					// Blasting data
+					oreData.blastingData = { id: `${modId}:${oreName}_ingot` }
+					
+					// Add to oreRawList
+					main.oreLists.Ores.push(oreData);
+				})();
 			}
-		})()
+		})();
 		
 	}
 	
@@ -777,9 +901,9 @@ main.recipe = (function() {
 		let recipeData = {}
 		recipeData.type = 'create:milling';
 		if (oreData.tag !== undefined) {
-			recipeData.ingredients = [{item: oreData.id}];
-		} else {
 			recipeData.ingredients = [{tag: oreData.tag}];
+		} else {
+			recipeData.ingredients = [{item: oreData.id}];
 		}
 		recipeData.processing_time = processingTime;
 		recipeData.results = oreData.millingData;
@@ -793,9 +917,10 @@ main.recipe = (function() {
 		let recipeData = {}
 		recipeData.type = 'create:crushing';
 		if (oreData.tag !== undefined) {
-			recipeData.ingredients = [{item: oreData.id}];
-		} else {
 			recipeData.ingredients = [{tag: oreData.tag}];
+			
+		} else {
+			recipeData.ingredients = [{item: oreData.id}];
 		}
 		recipeData.processing_time = processingTime;
 		recipeData.results = oreData.crushingData;
@@ -807,9 +932,9 @@ main.recipe = (function() {
 		let recipeData = {}
 		recipeData.type = 'create:splashing';
 		if (oreData.tag !== undefined) {
-			recipeData.ingredients = [{item: oreData.id}];
-		} else {
 			recipeData.ingredients = [{tag: oreData.tag}];
+		} else {
+			recipeData.ingredients = [{item: oreData.id}];
 		}
 		recipeData.results = oreData.washingData;
 		
@@ -823,9 +948,9 @@ main.recipe = (function() {
 		recipeData.type = 'minecraft:smelting';
 		recipeData.category = 'misc';
 		if (oreData.tag !== undefined) {
-			recipeData.ingredient = oreData.id;
+			recipeData.ingredient = {tag: oreData.tag};
 		} else {
-			recipeData.ingredient = '#' + oreData.tag;
+			recipeData.ingredient = {item: oreData.id};
 		}
 		recipeData.cookingtime = cookingTime
 		recipeData.experience = 1.0;
@@ -841,9 +966,9 @@ main.recipe = (function() {
 		recipeData.type = 'minecraft:blasting';
 		recipeData.category = 'misc';
 		if (oreData.tag !== undefined) {
-			recipeData.ingredient = oreData.id;
+			recipeData.ingredient = {tag: oreData.tag};
 		} else {
-			recipeData.ingredient = '#' + oreData.tag;
+			recipeData.ingredient = {item: oreData.id};
 		}
 		recipeData.cookingtime = cookingTime
 		recipeData.experience = 1.0;
@@ -874,13 +999,13 @@ main.setup = (function() {
 			}
 			
 			// Remove Milling Recipes
-			event.remove({output: oreData.id, type: 'create:milling'});
+			event.remove({input: oreData.id, type: 'create:milling'});
 			if (oreData.tag !== undefined) {
 				event.remove({input: oreData.tag, type: 'create:milling'});
 			}
 			
 			// Remove Washing Recipes
-			event.remove({output: oreData.washingData[0].id, type: 'create:splashing'});
+			event.remove({input: oreData.id, type: 'create:splashing'});
 			if (oreData.tag !== undefined) {
 				event.remove({input: oreData.tag, type: 'create:splashing'});
 			}
@@ -904,35 +1029,33 @@ main.setup = (function() {
 		// Clear Old Recipes
 		obj.ClearOldRecipes(event);
 		
-		let oreLists = obj.Ores;
+		let oreList = main.oreLists.Ores;
 		
-		oreLists.forEach(oreList => {
-			oreList.forEach(oreData => {
-				// Crushing Recipes
-				if (oreData.crushingData && oreData.crushingData.length > 0) {
-					main.recipe.AddCrushing(event, oreData);
-				}
-				
-				// Milling Recipes
-				if (oreData.millingData && oreData.millingData.length > 0) {
-					main.recipe.AddMilling(event, oreData);
-				}
-				
-				// Washing Recipes
-				if (oreData.washingData && oreData.washingData.length > 0) {
-					main.recipe.AddWashing(event, oreData);
-				}
-				
-				// Smelting Recipes
-				if (oreData.smeltingData) {
-					main.recipe.AddSmelting(event, oreData);
-				}
-				
-				// Blasting Recipes
-				if (oreData.blastingData) {
-					main.recipe.AddBlasting(event, oreData);
-				}
-			});
+		oreList.forEach(oreData => {
+			// Crushing Recipes
+			if (oreData.crushingData && oreData.crushingData.length > 0) {
+				main.recipe.AddCrushing(event, oreData);
+			}
+			
+			// Milling Recipes
+			if (oreData.millingData && oreData.millingData.length > 0) {
+				main.recipe.AddMilling(event, oreData);
+			}
+			
+			// Washing Recipes
+			if (oreData.washingData && oreData.washingData.length > 0) {
+				main.recipe.AddWashing(event, oreData);
+			}
+			
+			// Smelting Recipes
+			if (oreData.smeltingData) {
+				main.recipe.AddSmelting(event, oreData);
+			}
+			
+			// Blasting Recipes
+			if (oreData.blastingData) {
+				main.recipe.AddBlasting(event, oreData);
+			}
 		});
 		
 		// Add Ore Block Breaking Changes Here
