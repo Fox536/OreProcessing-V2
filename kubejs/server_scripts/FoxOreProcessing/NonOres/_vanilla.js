@@ -27,9 +27,9 @@ ServerEvents.recipes(event => {
 	let namespace = Fox.Processing;
 	
 	// Setup Data
-	let oreName = 'coal';
-	let data 	= {};
-	let ores 	= {};
+	let oreName = '';
+	let ores = [];
+    let data = {};
 	
 	// Coal
 	data 				= OresSetup('coal');

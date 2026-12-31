@@ -1,7 +1,7 @@
 // Listen to item tag event
 ServerEvents.tags('item', event => {
 	
-	if (!platform.modIsLoaded('scguns')) {
+	if (!Platform.isLoaded('scguns')) {
 		// Anthralite Tags
 		event.add('forge:ingots/anthralite', 'scguns:anthralite_ingot');
 		event.add('forge:storage_blocks/raw_anthralite', 'scguns:raw_anthralite_block');
@@ -15,7 +15,7 @@ ServerEvents.tags('item', event => {
 		event.add('forge:gems/sulfur', 'scguns:sulfur_chunk');
 	}
 	
-	if (!platform.modIsLoaded('butcher')) {
+	if (!Platform.isLoaded('butcher')) {
 		event.add('forge:ores/sulfur', 'butcher:sulfurore');
 		event.add('forge:ores/sulfur', 'butcher:deepslatesulfurore');	
 	}

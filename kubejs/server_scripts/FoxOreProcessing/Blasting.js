@@ -14,8 +14,9 @@ Fox.Processing.Blasting = Fox.Processing.Blasting || {};
 		event.remove({ 'type': 'minecraft:blasting', 'input': inputItem});
 	}
 	namespace.AddRecipe = function(event, inputItem, outputItem, outputItemAmount) {
-		// Fox.Processing.SmeltingAmount
-		event.recipes.blasting(Item.of(outputItem, outputItemAmount), inputItem);
+		let result = '';
+		result = outputItemAmount + 'x ' + outputItem;
+		event.recipes.blasting(result, inputItem);
 	}
 	
 }());

@@ -14,7 +14,9 @@ Fox.Processing.Smelting = Fox.Processing.Smelting || {};
 		event.remove({ 'type': 'minecraft:smelting', 'input': inputItem});
 	}
 	namespace.AddRecipe = function(event, inputItem, outputItem, outputItemAmount) {
-		event.recipes.smelting(Item.of(outputItem, outputItemAmount), inputItem);
+		let result = '';
+		result = outputItemAmount + 'x ' + outputItem;
+		event.recipes.smelting(result, inputItem);
 	}
 	
 }());

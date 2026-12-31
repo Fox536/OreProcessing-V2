@@ -82,7 +82,7 @@ ServerEvents.recipes(event => {
 		namespace.Blasting.AddRecipe(event, data.crushed, data.ingot, 1);
 		
 		// Add Nugget to Ingot
-		event.shapeless(data.ingot, [ data.nugget, data.nugget, data.nugget, data.nugget, data.nugget, data.nugget, data.nugget, data.nugget, data.nugget]);
+		//event.shapeless(data.ingot, [ data.nugget, data.nugget, data.nugget, data.nugget, data.nugget, data.nugget, data.nugget, data.nugget, data.nugget]);
 		
 		// Millstone
 		namespace.Millstone.AddRecipe(event, data.ore, data.crushed, 1);
@@ -92,6 +92,7 @@ ServerEvents.recipes(event => {
 		
 		// Add Washing
 		//namespace.Washing.AddRecipeForCrushedOre(event, data.crushed, data.nugget, namespace.WashingAmount, data.byproduct, 1, namespace.WashingGivesNuggets, 1)
+		//namespace.Washing.AddRecipeForCrushedOre(event, data.crushed, 'minecraft:netherite_scrap', 1, data.byproduct, 1, namespace.WashingGivesNuggets, 1)
 		
 		// Handle Melting/Molten Recipes
 		if (Fox.Processing.UsingMolten) {
