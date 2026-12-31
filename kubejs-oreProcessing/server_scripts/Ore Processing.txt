@@ -1,0 +1,36 @@
+
+Ore Type			Method					Output
+Ore Block			Pickaxe					Ore Block
+					Milling					2x Crushed Raw Ore
+					Crushing				2-4x Raw Ore
+					Smelting				Ingot
+					Blasting				Ingot
+					Melting					90mbs
+					
+Raw Ore				Milling					2x Crushed Ore
+					Crushing				2x Crushed Ore
+					Smelting				Ingot
+					Blasting				Ingot
+					Melting					90mbs
+					
+Crushed Ore			Milling					Dirty Ore Powder, 40% chance for another Dirty Ore Powder
+					Crushing				Ore Powder, 30% chance for another Ore Powder
+					Smelting				Ingot
+					Blasting				Ingot
+					Melting					90mbs
+					
+Dirty Ore Powder	Milling					Ore Powder
+					Washing					Ore Powder, Byproduct
+					
+Ore Powder			Smelting				Ingot
+					Blasting				Ingot
+					Melting					90mbs
+
+
+Best Processing
+	Ore Block 			> Crushing 				> 2-4x Raw Ore
+	Raw Ore				> Crushing/Milling 		> 2x Crushed Ore
+	Crushed Ore			> Milling				> Dirty Ore Powder (+40% Additional Powder)
+	Dirty Ore Powder	> Washing				> Ore Powder, and Byproduct
+	Ore Powder			> Smelting/Blasting		> Ingot
+	
